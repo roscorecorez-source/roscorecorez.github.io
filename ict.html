@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ICT Lessons</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+/* BACKGROUND */
+
+body{
+background-image:url('ict.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:#fff6c9;
+}
+
+/* DARK OVERLAY */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,30,0.75);
+pointer-events:none;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(10,10,40,0.9);
+padding:15px;
+text-align:center;
+box-shadow:0 0 15px gold;
+z-index:1000;
+}
+
+nav a{
+color:#ffd700;
+text-decoration:none;
+margin:0 18px;
+font-weight:bold;
+font-size:15px;
+}
+
+nav a:hover{
+color:white;
+}
+
+/* SECTION */
+
+section{
+padding:120px 10%;
+min-height:100vh;
+}
+
+/* TITLES */
+
+h1{
+color:#ffd700;
+margin-bottom:40px;
+text-shadow:0 0 10px gold;
+}
+
+h2{
+margin-bottom:20px;
+color:#ffe27a;
+}
+
+p,ol,li{
+line-height:1.8;
+font-size:17px;
+max-width:800px;
+}
+
+/* LESSON CARD */
+
+.lesson{
+background:rgba(20,20,60,0.6);
+backdrop-filter:blur(6px);
+padding:40px;
+border-radius:14px;
+margin-bottom:80px;
+box-shadow:0 0 20px rgba(255,215,0,0.4);
+}
+
+/* IMAGE */
+
+.lesson-image{
+text-align:center;
+margin-top:20px;
+}
+
+.lesson-image img{
+width:100%;
+max-width:500px;
+border-radius:12px;
+box-shadow:0 0 20px gold;
+transition:0.4s;
+}
+
+.lesson-image img:hover{
+transform:scale(1.05);
+}
+
+/* ACCORDION */
+
+.accordion{
+background:gold;
+color:black;
+cursor:pointer;
+padding:14px;
+width:100%;
+border:none;
+text-align:left;
+font-size:16px;
+font-weight:bold;
+border-radius:8px;
+margin-top:15px;
+}
+
+.panel{
+display:none;
+padding:20px;
+background:rgba(10,10,40,0.8);
+margin-top:10px;
+border-radius:8px;
+line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+section{
+padding:120px 7%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<a href="https://jayzel-wz1aionlun.edgeone.app/">Past EPORT</a>
+<a href="events.html">Portfolio</a>
+
+<a href="#q3">Quarter 3</a>
+<a href="#q4">Quarter 4</a>
+<a href="#reflection">reflection</a>
+</nav>
+
+<section id="reflection">
+<div class="lesson">
+<h1> Reflection </h1>
+<p> This quarter I learned a significant amount of Java Script, I am pretty new here so it's cool to know that there are <br> more
+techniques in coding! I am really happy and hope to learn even more!!! Thank you to miss Grace and to my classmates for helping me in this journey of ICT quarter 4! </p>
+</div>
+</section> 
+
+<!-- QUARTER 3 -->
+
+<section id="q3">
+
+<h1>Quarter 3 Lessons</h1>
+
+<!-- LESSON 1 -->
+
+<div class="lesson">
+
+<h2>Lesson 1</h2>
+
+<div class="lesson-image">
+<img src="3rdlesson1.png">
+</div>
+
+</div>
+
+
+<!-- LESSON 2 -->
+
+<div class="lesson">
+
+<h2>Lesson 2</h2>
+
+<div class="lesson-image">
+<img src="3rdlesson2.png">
+</div>
+
+</div>
+
+
+<!-- LESSON 3 -->
+
+<div class="lesson">
+
+<h2>Lesson 3</h2>
+
+<div class="lesson-image">
+<img src="3rdlesson3.png">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUARTER 4 -->
+
+<!-- QUARTER 4 -->
+
+ <section id="q4">
+    <h1>Quarter 4 Lessons</h1>
+
+    <!-- LESSON 4 -->
+    <div class="lesson">
+      <h2>Lesson 4</h2>
+      <p>
+        JAVASCRIPT<br>
+        JavaScript is used to create dynamic, interactive user experiences: UI rendering (e.g., React),
+        content loading, real‑time updates, personalized feeds, video controls (captions, volume),
+        and tracking user activity (Meta Pixel).
+      </p>
+
+      <button class="accordion">More</button>
+      <div class="panel">
+        <p>
+          A static website is delivered to the browser exactly as stored (example: photographer’s portfolio).
+          A dynamic website displays different content and interacts with users based on their actions, preferences, or other variables (example: social media platforms).
+        </p>
+      </div>
+
+      <button class="accordion">Examples</button>
+      <div class="panel">
+        <p>
+          Events include mouse events, keyboard events, focus/blur, form events, mutation observers, HTML5 events, CSS events, and other user interface events.
+          Form validation: JavaScript can validate form input on the client side to save server processing time.
+          Cookies: text files placed on devices by websites to hold data related to a user’s interactions and preferences.
+        </p>
+      </div>
+
+      <div class="lesson-image"><img src="lesson1.png" alt="Lesson 4 image"></div>
+
+      <div class="practice">
+        <strong>Practice: Show current time</strong>
+        <div style="margin-top:8px;">
+          <button class="btn" id="timeBtn">Show current time</button>
+        </div>
+        <div id="timeOut" class="output" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson">
+      <h2>Lesson 5</h2>
+      <p>
+        Where can you place Scripts?<br>
+        There are times when we want to execute code depending on the situation: pre‑loaded or triggered by an event.
+        JavaScript lets you control execution by placing scripts in different sections of the HTML file.
+      </p>
+      <p>
+        <strong>HEAD</strong><br>
+        Scripts in the head are preloaded and ideal for function definitions.<br>
+        <strong>BODY</strong><br>
+        Scripts in the body run as the parser reaches them and can interact with DOM elements already parsed.<br>
+        <strong>EXTERNAL</strong><br>
+        Use <code>&lt;script src="file.js"&gt;&lt;/script&gt;</code> to reuse code across pages.
+      </p>
+      <div class="lesson-image"><img src="lesson2.PNG" alt="Lesson 5 image"></div>
+    </div>
+
+    <!-- LESSON 6 -->
+    <div class="lesson">
+      <h2>Lesson 6</h2>
+      <p>
+        JavaScript is an interpreted, scripting, client‑side, object‑oriented language.
+        It runs in a web browser, so source code can be viewed by inspecting a page.
+        As a scripting language it performs tasks and manipulates page elements rather than providing a full UI by itself.
+        JavaScript treats many things as objects (window, document, navigator, Math), and objects expose methods and properties.
+      </p>
+      <div class="lesson-image"><img src="lesson3.png" alt="Lesson 3 image"></div>
+
+      <div class="practice">
+        <strong>Practice: Inspect objects</strong>
+        <div style="margin-top:8px;">
+          <button class="btn" id="inspectBtn">Inspect window/document/navigator</button>
+        </div>
+        <div id="inspectOutput" class="output"></div>
+      </div>
+    </div>
+
+    <!-- LESSON 7 -->
+    <div class="lesson">
+      <h2>Lesson 7</h2>
+      <p>
+        Events are actions triggered by user or browser activity: mouse clicks, function calls,
+        keystrokes, image loading, form submission, etc. Events are usually tied to functions.
+      </p>
+
+      <ol>
+        <li>onabort — image loading interrupted.</li>
+        <li>onblur — element loses focus.</li>
+        <li>onchange — user changes a field’s content.</li>
+        <li>onclick — mouse click.</li>
+        <li>ondblclick — double click.</li>
+        <li>onerror — error loading a document or image.</li>
+        <li>onfocus — element gains focus.</li>
+        <li>onkeydown / onkeypress / onkeyup — keyboard key pressed / held / released.</li>
+        <li>onload / onunload — page or image finished loading; user exits page.</li>
+        <li>onmousedown / onmouseup / onmousemove / onmouseout / onmouseover — mouse interactions.</li>
+        <li>onreset / onresize / onselect / onsubmit — reset clicked / window resized / text selected / submit clicked.</li>
+      </ol>
+
+      <div class="lesson-image"><img src="lesson4.png" alt="Lesson 4 image"></div>
+
+      <div class="practice">
+        <strong>Practice: Popup boxes</strong>
+        <div style="margin-top:8px;">
+          <button class="btn" id="alertBtn">Alert</button>
+          <button class="btn" id="promptBtn">Prompt</button>
+          <button class="btn" id="confirmBtn">Confirm</button>
+        </div>
+        <div id="popupResult" class="output"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    /* ACCORDION */
+    (function(){
+      const acc = document.querySelectorAll(".accordion");
+      acc.forEach(button => {
+        button.addEventListener('click', function(){
+          const panel = this.nextElementSibling;
+          panel.style.display = (panel.style.display === "block") ? "none" : "block";
+        });
+      });
+    })();
+
+    /* Practice handlers */
+    document.getElementById('timeBtn').addEventListener('click', function(){
+      document.getElementById('timeOut').textContent = 'Current time: ' + new Date().toLocaleString();
+    });
+
+    document.getElementById('inspectBtn').addEventListener('click', function(){
+      const lines = [];
+      lines.push('document.title: ' + document.title);
+      lines.push('document.lastModified: ' + document.lastModified);
+      lines.push('navigator.platform: ' + navigator.platform);
+      lines.push('navigator.cookieEnabled: ' + navigator.cookieEnabled);
+      lines.push('Math.PI: ' + Math.PI);
+      document.getElementById('inspectOutput').textContent = lines.join('\n');
+      console.log(lines.join('\n'));
+    });
+
+    document.getElementById('alertBtn').addEventListener('click', function(){
+      alert('This is an alert box. Please acknowledge.');
+      document.getElementById('popupResult').textContent = 'Alert shown.';
+    });
+    document.getElementById('promptBtn').addEventListener('click', function(){
+      var name = prompt('Please enter your name:', 'nameless');
+      if (name !== null && name !== '') {
+        document.getElementById('popupResult').textContent = 'Welcome ' + name + '!';
+      } else {
+        document.getElementById('popupResult').textContent = 'No name entered.';
+      }
+    });
+    document.getElementById('confirmBtn').addEventListener('click', function(){
+      var ans = confirm('Do you want to proceed?');
+      document.getElementById('popupResult').textContent = ans ? 'User chose OK' : 'User chose Cancel';
+    });
+
+    /* Debug: confirm lessons exist and highlight them */
+    window.addEventListener('load', function(){
+      const lessons = document.querySelectorAll('.lesson');
+      console.log('Total .lesson elements:', lessons.length);
+      const headings = Array.from(document.querySelectorAll('.lesson h2')).map(h => h.textContent.trim());
+      console.log('Lesson headings found:', headings);
+      // highlight Lesson 6 and 7 if present
+      const lesson6 = Array.from(document.querySelectorAll('.lesson h2')).find(h => /Lesson\s*6/i.test(h.textContent));
+      const lesson7 = Array.from(document.querySelectorAll('.lesson h2')).find(h => /Lesson\s*7/i.test(h.textContent));
+      if (lesson6) lesson6.closest('.lesson').style.outline = '3px solid rgba(255,215,0,0.9)';
+      if (lesson7) lesson7.closest('.lesson').style.outline = '3px solid rgba(255,215,0,0.9)';
+    });
+  </script>
+
+</body>
+</html>

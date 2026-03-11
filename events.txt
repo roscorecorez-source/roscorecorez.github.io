@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whimsy Magical Blue Gallery</title>
+<style>
+/* BASIC RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* BODY & BACKGROUND */
+body {
+  background: linear-gradient(to bottom, #0d1b2a, #1b263b, #415a77);
+  color: #cde0f7;
+  overflow-x: hidden;
+}
+
+/* MAGICAL STARS */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://i.ibb.co/fYrSv3J/stars.png') repeat;
+  animation: starMove 100s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes starMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 10000px 5000px; }
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 20, 50, 0.85);
+  padding: 15px 0;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 0 25px #66ccff;
+}
+
+nav a {
+  color: #a3c9f1;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #66ccff;
+}
+
+/* SECTION */
+section {
+  padding: 140px 10%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* TITLES */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px #66ccff, 0 0 20px #99ddff;
+  color: #b3e0ff;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px #66ccff;
+}
+
+/* IMAGE CARD */
+.gallery-card {
+  background: rgba(10, 20, 50, 0.6);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #66ccff;
+  margin-bottom: 60px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 40px #99ddff, 0 0 60px #66ccff;
+}
+
+.gallery-card img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #66ccff;
+  transition: transform 0.4s;
+}
+
+.gallery-card img:hover {
+  transform: scale(1.05);
+}
+
+/* TEXT AREA UNDER IMAGE */
+.gallery-text {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d0e7ff;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  section { padding: 120px 5%; }
+  .gallery-card img { max-width: 100%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="pastgallery.html">Past Gallery</a>
+  <a href="#section1">Section 1</a>
+  <a href="#section2">Section 2</a>
+  <a href="#section3">Section 3</a>
+  <a href="#section4">Section 4</a>
+  <a href="#section5">Section 5</a>
+  <a href="#section6">Section 6</a>
+</nav>
+
+<!-- SECTIONS -->
+
+<section id="section1">
+  <h1>Magical Forest</h1>
+  <div class="gallery-card">
+    <h2>Enchanted Trees</h2>
+    <img src="https://via.placeholder.com/600x400/66ccff/ffffff?text=Magical+Forest+1" alt="Magical Forest">
+    <div class="gallery-text">
+      Wander through the forest where the trees whisper secrets and the air glows with magic.
+    </div>
+  </div>
+</section>
+
+<section id="section2">
+  <h1>Blue Lagoon</h1>
+  <div class="gallery-card">
+    <h2>Dreamy Water</h2>
+    <img src="https://via.placeholder.com/600x400/3399ff/ffffff?text=Blue+Lagoon" alt="Blue Lagoon">
+    <div class="gallery-text">
+      The lagoon shimmers with mysterious blue light, reflecting the sky like a dream.
+    </div>
+  </div>
+</section>
+
+<section id="section3">
+  <h1>Starlit Sky</h1>
+  <div class="gallery-card">
+    <h2>Twinkling Stars</h2>
+    <img src="https://via.placeholder.com/600x400/003366/ffffff?text=Starlit+Sky" alt="Starlit Sky">
+    <div class="gallery-text">
+      Stars sparkle in endless patterns, guiding your imagination across the night.
+    </div>
+  </div>
+</section>
+
+<section id="section4">
+  <h1>Moonlit Lake</h1>
+  <div class="gallery-card">
+    <h2>Moon Reflections</h2>
+    <img src="https://via.placeholder.com/600x400/0066cc/ffffff?text=Moonlit+Lake" alt="Moonlit Lake">
+    <div class="gallery-text">
+      The lake mirrors the moon perfectly, creating a magical, serene reflection.
+    </div>
+  </div>
+</section>
+
+<section id="section5">
+  <h1>Floating Isles</h1>
+  <div class="gallery-card">
+    <h2>Mystical Islands</h2>
+    <img src="https://via.placeholder.com/600x400/3399ff/ffffff?text=Floating+Isles" alt="Floating Isles">
+    <div class="gallery-text">
+      Isles hover above the clouds, suspended by magic and mystery, drifting gracefully.
+    </div>
+  </div>
+</section>
+
+<section id="section6">
+  <h1>Crystal Caves</h1>
+  <div class="gallery-card">
+    <h2>Shimmering Crystals</h2>
+    <img src="https://via.placeholder.com/600x400/66ccff/ffffff?text=Crystal+Caves" alt="Crystal Caves">
+    <div class="gallery-text">
+      Enter caves where crystals glow with blue and silver light, enchanting every explorer.
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

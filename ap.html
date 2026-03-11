@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AP Starry Flipbook</title>
+<style>
+  /* General Reset */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+
+  body {
+    background: radial-gradient(ellipse at bottom, #0b0c27 0%, #02020b 100%);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Starry background */
+  body::before {
+    content:"";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('ap.jpg') repeat;
+    animation: starMove 50s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes starMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 10000px 5000px; }
+  }
+
+  header {
+    text-align: center;
+    background: rgba(10,10,50,0.8);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px auto;
+    width: 85%;
+    color: #fff;
+    text-shadow: 0 0 10px #00f, 0 0 20px #00f;
+    box-shadow: 0 0 25px #00f;
+    z-index: 2;
+    position: relative;
+  }
+
+  header h2 { font-size: 2rem; margin-bottom: 6px; }
+  header p { font-size: 1rem; }
+
+  .flipbook {
+    position: relative;
+    width: 760px;
+    height: 640px;
+    margin: 30px auto 60px;
+    perspective: 2000px;
+    z-index: 2;
+  }
+
+  .page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #00174d, #002366);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transform-origin: left center;
+    transition: transform 1s ease;
+    overflow-y: auto; /* <-- make page scrollable */
+    overflow-x: hidden;
+    backface-visibility: hidden;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #fff;
+    text-shadow: 0 0 6px #00f;
+}
+
+  h5 {
+    border: 2px solid #00f;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(0,0,50,0.6);
+    text-align: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 15px #00f;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 40px;
+    margin: 10px 0;
+  }
+
+  ul {
+    margin: 8px 0 12px 20px;
+  }
+
+  .images {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .images img {
+    width: 49%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #00f;
+    box-shadow: 0 0 15px #0ff;
+  }
+
+  .btn {
+    background: #00f;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    margin: 8px 5px;
+    box-shadow: 0 0 15px #00f;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #0ff;
+    box-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+    color: #000;
+  }
+
+  input[type=radio] { display: none; }
+
+  /* Default rotation */
+  .cover, .p1, .p2, .p3, .p4, .p5, .p6 {
+    transform: rotateY(-180deg);
+  }
+
+  #page0:checked ~ .cover { transform: rotateY(0deg); z-index: 7; }
+  #page1:checked ~ .p1 { transform: rotateY(0deg); z-index: 7; }
+  #page2:checked ~ .p2 { transform: rotateY(0deg); z-index: 7; }
+  #page3:checked ~ .p3 { transform: rotateY(0deg); z-index: 7; }
+  #page4:checked ~ .p4 { transform: rotateY(0deg); z-index: 7; }
+  #page5:checked ~ .p5 { transform: rotateY(0deg); z-index: 7; }
+  #page6:checked ~ .p6 { transform: rotateY(0deg); z-index: 7; }
+
+  /* Typing effect */
+  .typing {
+    border-right: 2px solid #0ff;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h2>ARALING PANLIPUNAN</h2>
+  <p> Ni Jayzel Macawili</p>
+</header>
+
+<div class="flipbook">
+  <input type="radio" name="page" id="page0" checked>
+  <input type="radio" name="page" id="page1">
+  <input type="radio" name="page" id="page2">
+  <input type="radio" name="page" id="page3">
+  <input type="radio" name="page" id="page4">
+  <input type="radio" name="page" id="page5">
+  <input type="radio" name="page" id="page6">
+
+  <!-- Cover -->
+  <div class="page cover">
+    <div class="front">
+      <h5>Pagbati!</h5>
+      <p class="typing"
+   data-text="Ngayong ikaapat na markahan, lubos ako na nagpapasalamat sa 
+mga tao na patuloy akong 
+sinusuportahan, kay Sir Calimbas, aking mga kaibigan, at aking pamilya. Ang markahan na ito
+ ang naging isang pagsubok sa akin, sa mga gawain, practices, at sabay-sabay na pagsusulit,
+ngunit kahit naging ganoon, nagpapasalamat pa rin ako dahil isa ito sa mga 
+karanasan na babaunin ko habambuhay dahil hindi lang sakit at pagod ang nakuha ko rito
+ ngunit mas matimbang ang bawat memorya, bagong kaalaman, at masasayang alaala na 
+gugunitain ko sa magdadaang mga taon."
+   style="white-space:pre-wrap; line-height:1.7; margin:1rem 0; padding:0.8rem 1rem; 
+          max-width:720px; background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.06);
+          font-size:16px; color:#222; word-break:break-word;">
+</p>
+<label for="page1" class="btn" style="display:inline-block; margin-top:12px; padding:10px 16px; 
+       background:#0b6b3a; color:#fff; border-radius:6px; cursor:pointer;">Simulan</label>
+    </div>
+  </div>
+
+  <!-- Lesson 1 -->
+  <div class="page p1">
+    <div class="front">
+      <h5>Lesson 1</h5>
+ <img src="pambansangkaunlaran.jpg" alt="lesson1" class="page-icon"
+         style="width:200px; height:100px; object-fit:cover; border-radius:8px; flex:0 0 64px;">
+
+      <p class="typing" data-text="Lesson 1"></p>
+<b> Yugto ng pamumuhay ng tao:
+&#11088; Pangangaso at pangingisda <br>
+&#11088; Pagpapastol <br>
+&#11088; Pagtatanim <br>
+&#11088; Handicraft <br>
+&#11088; Panahong Industriyal </b>
+<br>
+<br>
+<mark> BANSANG PANGKAUNLARAN </mark>
+-Kailangan ng mahabang panahon
+-Estado ng bansa kung saan tinatamasa ng mga tao mula sa pinakamababang uri ng mamamayan ang nakakamanghang pagbabago sa ekonomiya at pamumuhay.
+
+MGA KONSEPTO NG PAMBANSANG PANGKAUNLARAN
+Pagbabago
+-Paraan upang maging iba o naiiba.
+
+<h2> <mark> Pag-unlad (Positive change and development-nararamdaman)</h2> </mark><br>
+-Pagbabago mula sa mababa tungo sa mataas na antas ng pamumuhay.<br>
+-Pag angat, pagsulong, o paglago ng pangkalahatang aspeto ng buhay. (Bon at Bon)<br>
+-Isang progresibo at aktibong proseso at ang produkto nito ay ang pagsulong (Fajardo)<br>
+-Ang kaunlaran ay matatamo lamang kung mapauunlad ang yaman ng buhay kaysa sa yaman ng ekonomiya. (Amartya Sen)<br>
+
+<h2> <mark> Pagsulong (nakikita)</h2> </mark>
+-Pagusad tungo sa layunin.<br>
+-Pagpapaunlad ng kakayahan, kaalaman, at abilidad upang makasabay sa agos ng buhay.<br>
+-Sa pana-panahon, naiiba ang sitwasyon at kalagayan kaya naman ang pagsulong ay kailangan upang makasabay sa agos ng buhay.<br>
+-Ayon sa United Nations Conference on Trade and Development (2012) ay mas malaki ang bilang ng dayuhang mamumuhunan sa papaunlad na bansa kaysa sa maunlad na bansa.<br>
+
+<h2> <mark>Ebolusyon (Kailangan ng mahabang proseso)</h2></mark>
+-Pagbabago sa mga katangian sa loob ng mahabang panahon
+-Anuman ang unang dumating ay mas mabuti sa sinundang panahon.
+</p>
+
+ <h3 style="color:#0b5; margin-bottom:6px;">SALIK SA PAGSULONG NG EKONOMIYA</h3>
+  <p style="margin-top:0; margin-bottom:14px; color:#333;">
+    <strong style="color:#0a6;">Pangunahing salik</strong>
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:8px; background:#e9f7ef; border:1px solid #d6eede; width:33%;">Likas na yaman</th>
+      <th style="text-align:left; padding:8px; background:#e9f7ef; border:1px solid #d6eede; width:33%;">Yamang tao</th>
+      <th style="text-align:left; padding:8px; background:#e9f7ef; border:1px solid #d6eede; width:34%;">Kapital, Teknolohiya at Inobasyon</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e1efe6;">Mineral; Lupa; Tubig; Enerhiya</td>
+      <td style="padding:10px; border:1px solid #e1efe6;">Trabaho; Kasanayan; Edukasyon</td>
+      <td style="padding:10px; border:1px solid #e1efe6;">Puhunan; Makina; R&D; Digital tech</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e0e6ea; margin:18px 0;">
+
+  <h3 style="color:#0b5; margin-bottom:6px;">HDI HUMAN DEVELOPMENT INDEX</h3>
+  <p style="margin-top:0; margin-bottom:12px; color:#333;">
+    <strong>Paglalarawan</strong>: Pangkalahatang sukat ng kakayahan ng bansa na matugunan ang mahahalagang aspekto ng kaunlarang pantao: kalusugan; edukasyon; at pamantayan ng pamumuhay.
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:8px; background:#f0f7ff; border:1px solid #dbeaf8; width:40%;">Tagapagtatag</th>
+      <th style="text-align:left; padding:8px; background:#f0f7ff; border:1px solid #dbeaf8; width:60%;">Mga pangunahing layunin</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #e6f0fb;">MAHBUB UL HAQ</td>
+      <td style="padding:10px; border:1px solid #e6f0fb;">Akses sa edukasyon; Maayos na serbisyong pangkalusugan; Mas matatag na kabuhayan; Kawalan ng karahasan at krimen; Kasiyahang libangan; Kalayaang pampulitika at pangkultura; Pakikilahok sa gawaing panlipunan</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e0e6ea; margin:18px 0;">
+
+  <h3 style="color:#0b5; margin-bottom:6px;">MGA PALATANDAAN NG PAG-UNLAD</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px; color:#333;">
+    <li style="margin-bottom:6px;"><strong>Makatwiran at dinamikong kaayusan ng panlipunan</strong></li>
+    <li style="margin-bottom:6px;"><strong>Kasaganaan at kasarinlan</strong></li>
+    <li style="margin-bottom:6px;"><strong>Kalayaan sa kahirapan</strong> — hanapbuhay para sa lahat; umaangat na istandard ng pamumuhay; mainam na uri ng buhay para sa lahat</li>
+    <li style="margin-bottom:6px;"><strong>Sapat na mga lingkurang panlipunan</strong></li>
+    <li style="margin-bottom:6px;"><strong>Katarungang panlipunan</strong></li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e0e6ea; margin:18px 0;">
+
+  <h3 style="color:#0b5; margin-bottom:6px;">LESSON 1.2 KATANGIAN NG ISANG MAG AARAL</h3>
+  <p style="margin-top:0; margin-bottom:12px; color:#333;">
+    <strong>Mga katangian</strong>
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:8px; background:#fff7f9; border:1px solid #f5e6ee; width:50%;">Moral at Ugali</th>
+      <th style="text-align:left; padding:8px; background:#fff7f9; border:1px solid #f5e6ee; width:50%;">Pag-uugali sa Pag-aaral</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f9eef4;">Makadiyos; Mapamaraan; Magalang; Respeto; Tapat</td>
+      <td style="padding:10px; border:1px solid #f9eef4;">Masipag; Masunurin; Matulungin</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e0e6ea; margin:18px 0;">
+
+  <h3 style="color:#0b5; margin-bottom:6px;">MGA GAMPANIN NG MAMAMAYAN SA PAG UNLAD NG BANSA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:8px; background:#fffbe6; border:1px solid #f0e9c9; width:25%;">MAPANAGUTAN</th>
+      <th style="text-align:left; padding:8px; background:#fffbe6; border:1px solid #f0e9c9; width:25%;">MAABILIDAD</th>
+      <th style="text-align:left; padding:8px; background:#fffbe6; border:1px solid #f0e9c9; width:25%;">MAALAM</th>
+      <th style="text-align:left; padding:8px; background:#fffbe6; border:1px solid #f0e9c9; width:25%;">MAKABANSA</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f7f1d9;">Tamang pagbabayad ng buwis; Makialam</td>
+      <td style="padding:10px; border:1px solid #f7f1d9;">Bumuo o sumali sa kooperatiba; Pagnenegosyo</td>
+      <td style="padding:10px; border:1px solid #f7f1d9;">Tamang pagboto; Pagpapatupad at pakikilahok sa proyektong pangkaunlaran</td>
+      <td style="padding:10px; border:1px solid #f7f1d9;">Pakikilahok sa pamamahala; Pagtangkilik sa produktong Pilipino</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e0e6ea; margin:18px 0;">
+
+  <h3 style="color:#0b5; margin-bottom:6px;">MGA TUNGKULIN SA PAG UNLAD NG BANSA</h3>
+  <ul style="margin-top:0; margin-bottom:22px; padding-left:18px; color:#333;">
+    <li style="margin-bottom:6px;">Suportahan ang ating pamahalaan</li>
+    <li style="margin-bottom:6px;">Sundin at igalang ang batas</li>
+    <li style="margin-bottom:6px;">Alagaan ang ating kapaligiran</li>
+    <li style="margin-bottom:6px;">Tumulong sa pagpuksa sa korapsyon at katiwalian</li>
+    <li style="margin-bottom:6px;">Maging produktibo</li>
+    <li style="margin-bottom:6px;">Tangkilikin ang mga produktong Pilipino</li>
+    <li style="margin-bottom:6px;">Magtipid ng enerhiya</li>
+    <li style="margin-bottom:6px;">Makilahok sa mga gawaing pansibiko</li>
+  </ul>
+
+</p>
+
+      <label for="page2" class="btn">Next ➤</label>
+      <label for="page0" class="btn">⬅ Back</label>
+    </div>
+  </div>
+
+  <!-- Lesson 2 -->
+  <div class="page p2">
+    <div class="front">
+      <h5>Lesson 2 </h5>
+ <img src="agrikultura.jpg" alt="lesson1" class="page-icon"
+         style="width:100px; height:300px; object-fit:cover; border-radius:8px; flex:0 0 64px;">
+
+      <p class="typing" data-text="Ang supply ay dami ng produkto o serbisyo na gusto at kayang ibenta ng produsyer sa takdang presyo."></p>
+
+<h3 style="color:#0b6b3a; margin-bottom:6px;">AGRIKULTURA — Pangkalahatang Paglalarawan</h3>
+  <p style="margin-top:0; margin-bottom:14px;">
+    <strong style="color:#0b6b3a;">Depinisyon</strong>: Isang agham at sining na may kinalaman sa pagpaparami ng mga hayop at mga tanim; may kaugnayan sa lahat ng gawain na sangkot ang mga hayop at halaman. <strong>AGER</strong>=Lupa; <strong>CULTURA</strong>=Paglilinang.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">MGA GAWAIN SA SEKTOR NG AGRIKULTURA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Pagsasaka</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Pangingisda</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Panghahayupan</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Paggugubat / Pagtrotroso</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Palay; Mais; Niyog; Tubo; Saging; Pinya; Kape; Mangga; Tabako; Abaka</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Komersiyal; Munisipal; Aquaculture; Hipon; Sugpo; Gulaman mula sa damong dagat</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Karne; Hibla; Gatas; Itlog; Pag-aanak at pagpapalaki</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Troso; Tabla; Plywood; Rattan; Nipa; Kawayan; Pulot-pukyutan; Dagta ng almaciga</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">MAHALAGANG TERMINO</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>LIVESTOCK</strong>: Hayop na may apat na paa; <strong>POULTRY</strong>: Mga ibon (kasama rin ang rabbit sa ilang konteksto).
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">GAMPANIN NG BAWAT SEKTOR</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Pagsasaka</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Panghahayupan</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:34%;">Pangingisda at Paggugubat</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fdf0e8;">Nagbibigay ng pangunahing pananim; Malaking kontribusyon sa kita ng bansa (hal. ₱797.731 bilyon tinatayang kita).</td>
+      <td style="padding:10px; border:1px solid #fdf0e8;">Pag-aalaga ng hayop para sa karne, gatas, itlog, hibla; Pang-araw-araw na pangangalaga at pagpili ng pag-aanak.</td>
+      <td style="padding:10px; border:1px solid #fdf0e8;">Pangingisda: komersiyal; munisipal; aquaculture. Paggugubat: pinagkukunan ng troso; rattan; nipa; pulot-pukyutan; dagta.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">KAHALAGAHAN NG AGRIKULTURA</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px; color:#1f2937;">
+    <li style="margin-bottom:6px;"><strong>Pinagmumulan ng pagkain</strong></li>
+    <li style="margin-bottom:6px;"><strong>Pinagkukunan ng hilaw na materyales</strong> para sa industriya</li>
+    <li style="margin-bottom:6px;"><strong>Nagkakaloob ng trabaho</strong> sa maraming Pilipino</li>
+    <li style="margin-bottom:6px;"><strong>Nagpapasok ng dolyar</strong> sa bansa sa pamamagitan ng export</li>
+    <li style="margin-bottom:6px;"><strong>Pinagkukunan ng sobrang manggagawa</strong> patungo sa ibang sektor ng ekonomiya</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">SULIRANIN SA SEKTOR NG AGRIKULTURA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7f9ff; border:1px solid #e3e9f6; width:25%;">Pagsasaka</th>
+      <th style="text-align:left; padding:10px; background:#f7f9ff; border:1px solid #e3e9f6; width:25%;">Pangingisda</th>
+      <th style="text-align:left; padding:10px; background:#f7f9ff; border:1px solid #e3e9f6; width:25%;">Panghahayupan</th>
+      <th style="text-align:left; padding:10px; background:#f7f9ff; border:1px solid #e3e9f6; width:25%;">Paggugubat</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef3ff;">Pagliit ng lupang sakahan; kakulangan ng imprastraktura; kakulangan ng suporta; pagdagsa ng dayuhang kalakal; climate change</td>
+      <td style="padding:10px; border:1px solid #eef3ff;">Mapanirang operasyon ng malalaking komersyal; polusyon; lumalaking populasyon; kahirapan ng mangingisda</td>
+      <td style="padding:10px; border:1px solid #eef3ff;">Peste sa alagang hayop tulad ng baboy at manok</td>
+      <td style="padding:10px; border:1px solid #eef3ff;">Mabilis na pagkaubos ng likas na yaman</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">MGA PATAKARAN AT PROGRAMA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fffaf0; border:1px solid #f3e8d9; width:33%;">Panahon ng Kastila</th>
+      <th style="text-align:left; padding:10px; background:#fffaf0; border:1px solid #f3e8d9; width:33%;">Panahon ng Amerikano</th>
+      <th style="text-align:left; padding:10px; background:#fffaf0; border:1px solid #f3e8d9; width:34%;">Panahon ng Kasarinlan at Makabagong Batas</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Encomienda System: lupang gantimpala sa naglingkod sa hari</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Land Registration Act 1902; Public Land Act 1902; pagbibigay ng titulo</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">CARL 1963; Atas ng Pangulo Blg. 27; Batas Rep. Blg. 6657 (CARP) 1988</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Iba pang programang pang-agrikultura</strong>: Pagtatayo ng bagsakan; gulayan; agrarian scholarships; Philippine Fisheries Code of 1998; Fishery Research; CLASP; NIPAS; Sustainable Forest Management; Landbank support.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:6px;">SANGAY NG PAMAHALAAN NA TUMUTULONG SA AGRIKULTURA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:33%;">Department of Agriculture (DA)</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:33%;">Bureau of Fisheries and Aquatic Resources (BFAR)</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:34%;">Bureau of Animal Industry (BAI) / ERDB</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Gumagabay sa makabagong teknolohiya at wastong paraan ng pagtatanim</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Paunlarin ang pangingisda; regulasyon at proteksyon ng yamang-tubig</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Nangangasiwa sa paghahayupan; pananaliksik sa ecosystem at pangangalaga ng kagubatan</td>
+    </tr>
+  </table>
+
+      <label for="page3" class="btn">Next ➤</label>
+      <label for="page1" class="btn">⬅ Back</label>
+    </div>
+  </div>
+
+  <!-- Lesson 3 -->
+  <div class="page p3">
+    <div class="front">
+      <h5>Lesson 3</h5>
+ <img src="industriya.jpg" alt="lesson1" class="page-icon"
+         style="width:400px; height:200px; object-fit:cover; border-radius:8px; flex:0 0 64px;">
+
+      <p class="typing" data-text="Industriya></p>
+
+
+<h3 style="color:#0b5a3a; margin-bottom:8px;">INDUSTRIYA</h3>
+  <p style="margin-top:0; margin-bottom:14px;">
+    <strong>Depinisyon</strong>: Tumutukoy sa pagproseso ng mga hilaw na materyal at paggawa ng mga produkto para sa pampublikong pamilihan. Naglalayong gawing kapaki-pakinabang ang hilaw na materyal upang makabuo ng produktong ginagamit ng tao.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">SUB SEKTOR NG INDUSTRIYA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Pagmimina</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Pagmamanupaktura</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Konstruksyon</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:25%;">Utilities</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Pagkuha at pagproseso ng yamang mineral (metal, di-metal, enerhiya).</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Paggawa ng produkto gamit ang makina o manual labor; pisikal/kemikal na transpormasyon ng materyales.</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Pagtatayo ng gusali, estruktura, at land improvements.</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Paghahatid ng tubig, kuryente, gas; imprastraktura at teknolohiya para sa serbisyo.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">PAGLALARAWAN NG BAWAT SUB SEKTOR</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #f0f6f2; vertical-align:top; width:33%;"><strong>Pagmimina</strong></td>
+      <td style="padding:10px; border:1px solid #f0f6f2;">Pagkuha at pagproseso ng mineral; nagbibigay kita sa bansa mula sa produktong hilaw o naproseso.</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f0f6f2; vertical-align:top;"><strong>Pagmamanupaktura</strong></td>
+      <td style="padding:10px; border:1px solid #f0f6f2;">Paggawa ng mga produkto; pagbabago ng materyal upang makabuo ng bagong kalakal.</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f0f6f2; vertical-align:top;"><strong>Konstruksyon</strong></td>
+      <td style="padding:10px; border:1px solid #f0f6f2;">Pagtatayo ng gusali at iba pang imprastruktura; pagpapabuti ng lupa at estruktura.</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f0f6f2; vertical-align:top;"><strong>Utilities</strong></td>
+      <td style="padding:10px; border:1px solid #f0f6f2;">Pagtugon sa pangunahing pangangailangan: tubig, kuryente, gas; paglalatag ng teknolohiya para sa serbisyo.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">KAHALAGAHAN NG INDUSTRIYA</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px; color:#1f2937;">
+    <li style="margin-bottom:6px;"><strong>Pagbabagong teknolohikal</strong> — pagpapakilala ng makabagong makina at proseso.</li>
+    <li style="margin-bottom:6px;"><strong>Pagbabagong pangkultura at panlipunan</strong> — pagbabago sa paraan ng pamumuhay at trabaho.</li>
+    <li style="margin-bottom:6px;"><strong>Pagkakaloob ng hanapbuhay</strong> sa maraming Pilipino at pagpasok ng dolyar sa bansa.</li>
+    <li style="margin-bottom:6px;"><strong>Paggawa ng intermediate products</strong> na ginagamit sa iba pang industriya.</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">KAHINAAN AT SULIRANIN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff7f0; border:1px solid #f3e8dd; width:33%;">Policy Inconsistency</th>
+      <th style="text-align:left; padding:10px; background:#fff7f0; border:1px solid #f3e8dd; width:33%;">Inadequate Investment</th>
+      <th style="text-align:left; padding:10px; background:#fff7f0; border:1px solid #f3e8dd; width:34%;">Macroeconomic Volatility</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff3ea;">Kakulangan ng malinaw at tuloy-tuloy na polisiya na susuporta sa industriya.</td>
+      <td style="padding:10px; border:1px solid #fff3ea;">Kakulangan sa pamumuhunan sa teknolohiya at modernisasyon.</td>
+      <td style="padding:10px; border:1px solid #fff3ea;">Pagbabago-bago ng ekonomiya at politikal na kaguluhan na nakakaapekto sa negosyo.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">INDUSTRIYA AT PAMBANSANG KAUNLARAN</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Ugnayan sa agrikultura</strong>: Nagmumula sa agrikultura ang hilaw na sangkap; ang industriya naman ang gumagawa ng makinarya at input na ginagamit ng mga magsasaka. Magkatuwang silang nagpapalago ng ekonomiya at nagpapataas ng kita.
+  </p>
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">SULIRANIN NG INDUSTRIYA</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px; color:#1f2937;">
+    <li style="margin-bottom:6px;">Kakulangan sa pondo at matinding kompetisyon</li>
+    <li style="margin-bottom:6px;">Paghina ng lokal na industriya dahil sa imported na produkto</li>
+    <li style="margin-bottom:6px;">Pagbabago sa demand at global market pressures</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">MGA PATAKARAN AT PROGRAMA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">Filipino First Policy</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">Oil Deregulation</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:34%;">Microfinancing</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #f0fff3;">Naglalayong bigyan ng mas malaking partisipasyon ang mga Pilipino sa ekonomiya.</td>
+      <td style="padding:10px; border:1px solid #f0fff3;">Nagbukas ng kompetisyon sa industriya ng langis; pamilihan ang nagdidikta ng presyo.</td>
+      <td style="padding:10px; border:1px solid #f0fff3;">Serbisyong pinansyal na may mababang interes para sa mahihirap na pamilya.</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Iba pang batas at mekanismo</strong>: Retail Nationalization Act; Retail Trade Liberalization Act; Build-Operate-Transfer (BOT); Asset Privatization Trust; patakaran sa online business at iba pang regulasyon na nakaaapekto sa industriya.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">INDUSTRIALISASYON</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Depinisyon</strong>: Kalagayan ng ekonomiya na nagpapakita ng kakayahan ng bansa na lumikha ng maraming produkto mula sa hilaw na materyal para sa lokal at dayuhang pamilihan.
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Layunin</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Kahalagahan</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:34%;">Uri</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Paunlarin ang likas na yaman; itaas ang antas ng kabuhayan; tulungan ang ekonomiya.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Daan para mapaunlad ang bansa; teknolohikal at sosyal na pagbabago; magaan ang gawain ng manggagawa.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Cottage industry; Small and Medium Scale; Large Scale Industry.</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">EPEKTO NG INDUSTRIYALISASYON</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px; color:#1f2937;">
+    <li style="margin-bottom:6px;">Pagtaas ng produksyon</li>
+    <li style="margin-bottom:6px;">Hindi pagkakapantay-pantay sa ekonomiya</li>
+    <li style="margin-bottom:6px;">Paglaki ng polusyon</li>
+    <li style="margin-bottom:6px;">Pagbabago sa komunidad dahil sa kompetisyon</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">SANGAY NG PAMAHALAAN NA TUMUTULONG SA INDUSTRIYA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:25%;">Department of Trade and Industry</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:25%;">Board of Investments</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:25%;">PEZA</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:25%;">Securities and Exchange Commission</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Nangangalaga sa larangan ng industriya at pangangalakal.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Tumutulong sa nagsisimulang industriya at humihikayat ng dayuhang mamumuhunan.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Tumutulong sa paghahanap ng lugar para sa negosyo at investment zones.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Nagrerehistro at nagtatala ng mga kompanya sa bansa.</td>
+    </tr>
+  </table>
+
+      <label for="page4" class="btn">Next ➤</label>
+      <label for="page2" class="btn">⬅ Back</label>
+    </div>
+  </div>
+
+  <!-- Lesson 4 -->
+  <div class="page p4">
+    <div class="front">
+      <h5>Lesson 4</h5>
+ <img src="paglingkod.jpg" alt="lesson1" class="page-icon"
+         style="width:400px; height:200px; object-fit:cover; border-radius:8px; flex:0 0 64px;">
+
+      <p class="typing" data-text="Paglilingkod"></p>
+
+<h3 style="color:#0b5a3a; margin-bottom:8px;">SEKTOR NG PAGLILINGKOD</h3>
+  <p style="margin-top:0; margin-bottom:14px;">
+    <strong>Depinisyon</strong>: Ang sektor na umaalalay sa buong yugto ng produksyon, distribusyon, kalakalan, at pagkonsumo ng mga produkto sa loob o labas ng bansa. Kilala rin bilang <strong>tersarya</strong> o ikatlong sektor ng ekonomiya matapos ang agrikultura at industriya.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">MGA SULIRANIN</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;"><strong>Unemployment</strong> — kawalan ng trabaho para sa ilan.</li>
+    <li style="margin-bottom:6px;"><strong>Brain Drain</strong> — pag-alis ng mahuhusay na manggagawa papunta sa ibang bansa.</li>
+    <li style="margin-bottom:6px;"><strong>Job mismatch</strong> — hindi tugma ang kasanayan sa hinihingi ng trabaho.</li>
+    <li style="margin-bottom:6px;"><strong>Underemployment</strong> — hindi sapat ang oras o hindi akma ang trabaho sa kasanayan ng manggagawa.</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">SAKLAW AT PORMAL NA SEKTOR</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:33%;">Transportasyon, Komunikasyon, Imbakan</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:33%;">Kalakalan at Pananalapi</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:34%;">Real Estate at Serbisyong Pampubliko/Pribado</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Serbisyong pampublikong sasakyan; telekomunikasyon; pinapaupahang bodega.</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Pagpapalitan ng produkto; bangko; insurance; pamumuhunan; tulong pinansyal.</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Paupahang bahay; apartment; condominium; serbisyong ipinagkakaloob ng gobyerno at pribadong sektor.</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Handbook scope</strong>: Para sa manggagawa sa pribadong sektor; naglalaman ng minimum statutory benefits na dapat ibigay ng employer. Hindi saklaw ang empleyado ng gobyerno, ilang managerial employees, at ilang field personnel depende sa kondisyon ng trabaho.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">MGA AHENSIYA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:20%;">DOLE</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:20%;">OWWA</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:20%;">POEA</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:20%;">TESDA</th>
+      <th style="text-align:left; padding:10px; background:#f3fff6; border:1px solid #dff3e8; width:20%;">PRC / CHED</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Pangangalaga sa kapakanan ng manggagawa at regulasyon ng paggawa.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Kapakanan ng Overseas Filipino Workers.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Programang paghahanapbuhay sa ibayong-dagat at proteksyon ng OFW.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Pagsasanay teknikal at bokasyonal; pag-develop ng kasanayan.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Regulasyon ng propesyonalismo; pamamahala ng mataas na edukasyon.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">MGA BATAS AT KARAPATAN NG MANGGAGAWA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Holiday Pay (Art. 94)</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Overtime / Night Diff</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:34%;">Service Benefits</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Bayad sa regular holidays; 100% kung hindi pumasok; 200% kung pumasok.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Artikulo 87 Overtime: karaniwang 125% ng regular wage; Artikulo 86 Night Shift Differential: hindi bababa sa 10%.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Artikulo 95 Service Incentive Leave: 5 days/taon; Art. 96 Service Charges distribution; Thirteenth Month Pay (PD 851).</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Iba pang batas</strong>: Wage Rationalization (RA 6727); Maternity Leave (RA 1161 / Expanded Maternity Leave); Paternity Leave (RA 8187); Solo Parent leave (amendments); Employees Compensation (PD 626); Leave for VAWC victims (RA 9262).
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">BENEPISYO AT SISTEMANG PANLUNAS</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">SSS</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">PhilHealth</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:34%;">Pag-IBIG / ECP</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Sickness, maternity, disability, retirement, death benefits; salary loan.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Inpatient/outpatient coverage; case rate system; Universal Health Care.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Housing loan, multi-purpose loan, calamity loan, savings with dividend; Employees' Compensation Program para sa work-related incidents.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">KAHALAGAHAN AT PAPEL</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;"><strong>Logistics at serbisyo</strong> — tinitiyak na makarating sa mamimili ang produkto mula sakahan o pagawaan.</li>
+    <li style="margin-bottom:6px;"><strong>Hanapbuhay</strong> — nagbibigay ng trabaho at nagpapataas ng GDP.</li>
+    <li style="margin-bottom:6px;"><strong>Lakas-paggawa at kasanayan</strong> — pundasyon ng kaunlarang pang-ekonomiya; sinusuportahan ng TESDA at CHED.</li>
+    <li style="margin-bottom:6px;"><strong>Proteksyon sa manggagawa</strong> — batas at ahensya (DOLE) na nagtitiyak ng minimum benefits at karapatan.</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b5a3a; margin-bottom:8px;">MAHALAGANG PAALALA</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    Ang mga benepisyo at karapatang nakasaad ay <strong>minimum requirements</strong>. Maaaring magbigay ng mas mataas ang employer. May karapatan ang empleyado na magreklamo sa DOLE kung hindi naibibigay ang tamang benepisyo. Ang pagsunod sa labor standards ay responsibilidad ng employer.
+  </p>
+
+      <label for="page5" class="btn">Next ➤</label>
+      <label for="page3" class="btn">⬅ Back</label>
+    </div>
+  </div>
+
+  <!-- Lesson 5 -->
+  <div class="page p5">
+    <div class="front">
+      <h5>Lesson 5</h5>
+ <img src="informalsector.jpg" alt="lesson1" class="page-icon"
+         style="width:400px; height:600px; object-fit:cover; border-radius:8px; flex:0 0 64px;">
+
+      <p class="typing" data-text="Impormal na Sektor"></p>
+
+ <h3 style="color:#0b6b3a; margin-bottom:8px;">IMPORMAL NA SEKTOR</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Depinisyon</strong>: Sektor ng ekonomiya na walang pormal o kulang sa dokumentasyon; kita nito ay hindi karaniwang naisasama sa GDP; paraan ng kabuhayan sa panahon ng pangangailangan; kilala rin bilang <strong>Underground Economy</strong>.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">HALIMBAWA</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #e6f0ea;">Nagtitinda sa kalsada; Pedicab driver; Karpintero; Hindi rehistradong pampublikong sasakyan</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">KATANGIAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Hindi nakarehistro sa pamahalaan; Hindi nagbabayad ng buwis; Walang legal na balangkas para sa negosyo</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">IBA'T IBANG ANYO</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #f0f6f2;">Gawaing bahay; Gawaing pansibiko/relihiyon; Sari-sari stores at paglalako; Ilegal na gawain (pagnanakaw; ipinagbabawal na droga; piracy; prostitusyon)</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">KAHALAGAHAN</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;">Nagbibigay ng hanapbuhay sa hindi makapasok sa pormal na trabaho.</li>
+    <li style="margin-bottom:6px;">Tumutugon sa agarang pangangailangan ng mga mamamayan sa murang presyo.</li>
+    <li style="margin-bottom:6px;">Nagsisilbing safety net sa panahon ng krisis o kawalan ng trabaho.</li>
+  </ul>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">BAKIT PUMAPASOK ANG MGA MAMAMAYAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #eef3ff;">Iwas-buwis; Iwas-bureaucratic red tape; Kawalan ng regulasyon o suporta; Maliit na kapital; Pagtakas sa matinding kahirapan</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">EPEKTO SA EKONOMIYA</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;">Pagbaba ng nalilikom na buwis</li>
+    <li style="margin-bottom:6px;">Banta sa kaligtasan at karapatan ng mamimili</li>
+    <li style="margin-bottom:6px;">Paglaganap ng ilegal na gawain kapag hindi na-regulate</li>
+  </ul>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">BATAS AT PATAKARAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #f7fff6;">Social Reform and Poverty Alleviation Act 1997 (RA 8425); Magna Carta of Women (RA 9710); Philippine Labor Code (PD 442); TESDA Act (RA 7796); Social Security Act (RA 8282); National Health Insurance Act (RA 7875)</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">MGA PROGRAMA PARA SA MAMAMAYAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Dole Integrated Livelihood Program (DILP); SEA-K (Self-Employment Assistance Kaunlaran); ISLA (Integrated Services for Fisherfolks); Cash-For-Work Program (CWP); Pantawid Pamilyang Pilipino Program (4Ps)</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">PAALALA</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    Ang impormal na sektor ay mahalaga bilang pinagkukunan ng kabuhayan ngunit nangangailangan ng tamang polisiya at programa upang maprotektahan ang mga manggagawa, mapalawak ang access sa serbisyo (SSS, PhilHealth, Pag-IBIG), at unti-unting maisama sa pormal na ekonomiya.
+  </p>
+
+      <label for="page6" class="btn">Next ➤</label>
+      <label for="page4" class="btn">⬅ Back</label>
+    </div>
+  </div>
+
+  <!-- Lesson 6 -->
+  <div class="page p6">
+    <div class="front">
+      <h5>Lesson 6</h5>
+      <p class="typing" data-text="Ang estruktura ng pamilihan ay tumutukoy sa organisasyon at katangian ng pamilihan batay sa mamimili at prodyuser."></p>
+<h3 style="color:#0b6b3a; margin-bottom:8px;">KALAKALANG PANLABAS</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Depinisyon</strong>: Palitan ng produkto at serbisyo sa pagitan ng mga bansa. Nagaganap ito dahil walang bansa ang makakamit ang lahat ng pangangailangan nang mag-isa.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">URI NG PALITAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:33%;">Bilateral</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:33%;">Bloc</th>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:34%;">Terminolohiya</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Palitan sa pagitan ng dalawang bansa (hal. U.S. at PH).</td>
+      <td style="padding:10px; border:1px solid #eef7ef;">Palitan sa pagitan ng organisasyon at bansa o pagitan ng mga organisasyon (hal. APEC at PH).</td>
+      <td style="padding:10px; border:1px solid #eef7ef;"><strong>Eksport</strong> — pagluluwas; <strong>Import</strong> — pag-aangkat.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">DAHILAN NG KALAKALANG PANLABAS</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;">Pagkakaiba sa teknolohiya</li>
+    <li style="margin-bottom:6px;">Pagkakaiba sa pinagkukunang yaman</li>
+    <li style="margin-bottom:6px;">Pagkakaiba sa panlasa</li>
+    <li style="margin-bottom:6px;">Pagkakaiba sa halaga ng produksyon</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">PATAKARANG UMAAPEKTO</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Taripa / Tariff</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Kota / Quota</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:34%;">Subsidy</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Buwis sa inaangkat na produkto; nagpapataas ng presyo at maaaring magpababa ng benta ng import.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Limitasyon sa dami ng pag-aangkat ng kalabang produkto.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Tulong ng gobyerno upang bumaba ang gastos ng lokal na produksyon at maging competitive.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">BATAYAN NG KALAKALAN (DAVID RICARDO)</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:50%;">Absolute Advantage</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:50%;">Comparative Advantage</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Mas maraming nalilikha gamit ang mas kaunting salik ng produksyon kumpara sa ibang bansa.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Espesyalisasyon sa paggawa ng kalakal na mas epektibo o mas mababa ang opportunity cost; halimbawa: Cebu at lechon.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">BALANCE OF TRADE</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Balance of Trade (BOT)</strong> — kalagayan ng kabayaran ng export at import. <strong>Trade Deficit</strong>: import &gt; export. <strong>Trade Surplus</strong>: export &gt; import.
+  </p>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">KABUTIHAN AT DI-KABUTIHAN</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f0faf4; border:1px solid #e1efe6; width:50%;">Kabutihan</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:50%;">Di-kabutihan</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eef7ef;">Mas maraming pagpipilian; pagtaas ng kalidad; paglawak ng pamilihan; pagkakaunawaan ng mga bansa.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Pagiging dependent sa import; posibleng pagkawala ng lokal na inobasyon; pagpasok ng dayuhang kultura na maaaring magbago ng lokal na pagkakakilanlan.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">SAMAHANG PANDAIGDIGANG PANG-EKONOMIKO</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">WTO</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:33%;">APEC</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:34%;">ASEAN</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">World Trade Organization — nagpapatakbo ng global trading rules; itinatag 1995; naglalayong bawasan ang trade barriers at magbigay ng plataporma para sa negosasyon.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Asia-Pacific Economic Cooperation — itinatag 1989; layuning liberalisasyon ng kalakalan at pamumuhunan; pagpapadali ng negosyo.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Association of Southeast Asian Nations — itinatag 1967; nagtataguyod ng malayang kalakalan; AFTA (1992) at CEPT para sa mas malayang daloy ng produkto.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">GLOBALISASYON AT OUTSOURCING</h3>
+  <p style="margin-top:0; margin-bottom:12px;">
+    <strong>Globalisasyon</strong>: Mabilis na pagdaloy ng tao, produkto, impormasyon, at kapital sa buong mundo. <strong>Outsourcing</strong>: pagkuha ng serbisyo mula sa ibang kompanya para magpokus sa core activities.
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Offshoring</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:33%;">Nearshoring</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd; width:34%;">On-shoring</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Pagkuha ng serbisyo mula sa ibang bansa na may mas mababang bayad.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Paglilipat ng operasyon sa kalapit na bansa para sa mas mabilis na komunikasyon at mas mababang gastos.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Domestic outsourcing — serbisyo sa loob ng bansa.</td>
+    </tr>
+  </table>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">PROGRAMANG SUMUSUPORTA</h3>
+  <ul style="margin-top:0; margin-bottom:14px; padding-left:18px;">
+    <li style="margin-bottom:6px;">Liberalisasyon sa sektor ng pagbabangko (R.A. 7721)</li>
+    <li style="margin-bottom:6px;">Foreign Trade Services Corps (FTSC) — promosyon ng lokal na produkto</li>
+    <li style="margin-bottom:6px;">Trade and Industry Information Center (TIIC) — datos at impormasyon</li>
+    <li style="margin-bottom:6px;">Center for Industrial Competitiveness — pagsasanay at produktibidad</li>
+  </ul>
+
+  <hr style="border:none; height:1px; background:#e6eef0; margin:12px 0;">
+
+  <h3 style="color:#0b6b3a; margin-bottom:8px;">GLOSARYO AT KARAGDAGANG TERM</h3>
+  <table style="width:100%; border-collapse:collapse; margin-bottom:18px;">
+    <tr>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:30%;">Liberalisasyon</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:30%;">Deregulasyon</th>
+      <th style="text-align:left; padding:10px; background:#f7fff6; border:1px solid #e6f7ec; width:40%;">Dumping</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #eefcf0;">Pagtanggal ng kota at taripa para sa mas malayang kalakalan.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Pagtanggal ng pakikialam ng pamahalaan sa kalakalan.</td>
+      <td style="padding:10px; border:1px solid #eefcf0;">Pagdagsa ng sobrang kalakal mula sa mas malakas na bansa papunta sa mas mahina, na nagdudulot ng presyong hindi patas.</td>
+    </tr>
+    <tr>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd;">Kota / Quota</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd;">Pribatisasyon</th>
+      <th style="text-align:left; padding:10px; background:#fff8f2; border:1px solid #f5e6dd;">Balance of Payment</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #fff4e6;">Takdang dami ng produktong maaaring iluwas o ipasok.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Pagbebenta ng pag-aari ng gobyerno sa pribadong sektor.</td>
+      <td style="padding:10px; border:1px solid #fff4e6;">Talaang nagpapakita ng transaksyon ng bansa sa ibang bahagi ng mundo.</td>
+    </tr>
+  </table>
+
+      <label for="page0" class="btn">Close Book</label>
+      <label for="page5" class="btn">⬅ Back</label>
+    </div>
+  </div>
+</div>
+
+<script>
+function typeWriter(el) {
+  const text = el.getAttribute("data-text");
+  el.textContent = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    el.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 40);
+}
+
+// Initialize first typing
+window.addEventListener("load", () => {
+  typeWriter(document.querySelector(".cover .typing"));
+});
+
+// Typing effect on page change
+const radios = document.querySelectorAll("input[name='page']");
+radios.forEach(radio => {
+  radio.addEventListener("change", () => {
+    setTimeout(() => {
+      document.querySelectorAll(".typing").forEach(p => p.textContent = "");
+      const currentTyping = document.querySelector(".page:checked .typing") || document.querySelector(".page .typing");
+      if(currentTyping) typeWriter(currentTyping);
+    }, 300);
+  });
+});
+</script>
+</body>
+</html>

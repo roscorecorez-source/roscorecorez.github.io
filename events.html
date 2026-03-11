@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whimsy Magical Blue Gallery</title>
+<style>
+/* BASIC RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* BODY & BACKGROUND */
+body {
+  background: linear-gradient(to bottom, #0d1b2a, #1b263b, #415a77);
+  color: #cde0f7;
+  overflow-x: hidden;
+}
+
+/* MAGICAL STARS */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('events.JPG') repeat;
+  animation: starMove 100s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes starMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 10000px 5000px; }
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 20, 50, 0.85);
+  padding: 15px 0;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 0 25px #66ccff;
+}
+
+nav a {
+  color: #a3c9f1;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #66ccff;
+}
+
+/* SECTION */
+section {
+  padding: 140px 10%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* TITLES */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px #66ccff, 0 0 20px #99ddff;
+  color: #b3e0ff;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px #66ccff;
+}
+
+/* IMAGE CARD */
+.gallery-card {
+  background: rgba(10, 20, 50, 0.6);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #66ccff;
+  margin-bottom: 60px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 40px #99ddff, 0 0 60px #66ccff;
+}
+
+.gallery-card img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #66ccff;
+  transition: transform 0.4s;
+}
+
+.gallery-card img:hover {
+  transform: scale(1.05);
+}
+
+/* TEXT AREA UNDER IMAGE */
+.gallery-text {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d0e7ff;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* VIDEO SECTION */
+.video-section {
+  text-align: center;
+}
+
+.video-section video {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #66ccff;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  section { padding: 120px 5%; }
+  .gallery-card img { max-width: 100%; }
+  .video-section video { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#video">Noli Me Tangere Presentation</a>
+  <a href="#section1"> Street Dance</a>
+  <a href="#section2">Folk Dance</a>
+  <a href="#section3">English Month</a>
+  <a href="#section4">VPOP</a>
+  <a href="#section5">BOTB</a>
+  <a href="#section6">Math Month </a>
+</nav>
+
+
+<section id="video" class="video-section">
+  <h1>Noli Me Tangere</h1>
+     <div class="gallery-card">
+    <h2>Me as Narcisa</h2>
+<a href="https://youtu.be/Z8vosFU6Jo4?si=AkGyyMDSNnYCmS16" rel="noopener noreferrer">Watch our Noli Me Tangere video NOW!!!</a>
+    <img src="sisa.jpg" alt="SISA">
+    <div class="gallery-text">Noli Me Tangere was a really great experience for me in my grade 9 journey. It is the highlight of this school year and I’m very happy that I had the chance to portray Sisa. Noli Me Tangere is still so relevant because the issues told here are still happening as we speak. This experience has taught me a lot about trying new things because I needed to sing and act as Sisa, and I think I did a good job. Sisa holds a very special place in my heart and I am very happy about my section’s performance because even with the school work we already have, we pulled the performance off.
+</div>
+  </div>
+</section>
+
+<!-- GALLERY SECTIONS -->
+<section id="section1">
+  <h1>Street Dance</h1>
+  <div class="gallery-card">
+    <h2>Soo proud of my batchmates</h2>
+    <img src="STREET copy.jpeg" alt="Magical Forest">
+    <div class="gallery-text">I was so proud of my classmates and batchmates for performing for Streetdance, they did absolutely great as well and it was really entertaining to watch. I saw how hard they worked and how they endured their practices. This event is really important for students to learn new things!</div>
+  </div>
+</section>
+
+<section id="section2">
+  <h1>Folkdance</h1>
+  <div class="gallery-card">
+    <h2>Folk rhythms!!!</h2>
+    <img src="FOLK copy.jpeg" alt="Blue Lagoon">
+    <div class="gallery-text">This MAPEH month, I participated in folk dance and let me tell you, it’s one of things I’m proud of that I have done. I don’t usually dance and I have stage fright at things I am not that skilled at but despite that I chose to challenge myself. There were times that I cried because I couldn’t get things right but now that I already got through it, I am happy I didn’t stop. I gained new friends from this experience and it gave me a new motivation to try new things.</div>
+  </div>
+</section>
+
+<section id="section3">
+  <h1>English Month</h1>
+  <div class="gallery-card">
+    <h2>Alice in Wonderland Doorbook Cover</h2>
+    <img src="ENG2 copy.jpeg" alt="Starlit Sky">
+    <div class="gallery-text">
+My classmates and I worked hard on the doorbook cover we presented. There were many challenges as the materials we needed were scarce but together we got through those challenges. Because of this event, I felt the class get closer to one another that’s why I really love this event! Aside from that, it was also fun because I got to be the queen of hearts for our presentation!.</div>
+  </div>
+</section>
+
+<section id="section4">
+  <h1>VPOP</h1>
+  <div class="gallery-card">
+    <h2>"May ningning sa bawat parol sa kalsada..."</h2>
+    <img src="ESP2 copy.jpeg" alt="Moonlit Lake">
+    <div class="gallery-text">For VPOP, it was a fun process, as always, we worked together but it wasn’t easy, the dance we performed was really hard because we used chairs but we helped one another to make it through. The steps were tiring and I felt like I wasn’t doing good so I really tried my best. My friends were also with me so it relieved me quite a bit. We were really nervous about the awarding but to our relief, we won! But we were sad afterwards because we learned that our seniors were mad at us for winning and they thought that we didn’t deserve to win. But this made me realize that I shouldn’t care about what other people say about me or my friends because as long as we did our best, it’s fine, we even won!</div>
+  </div>
+</section>
+
+<section id="section5">
+  <h1>BOTB</h1>
+  <div class="gallery-card">
+    <h2>ROCK AND ROLL!!!</h2>
+    <img src="MAP3 copy.jpeg" alt="Floating Isles">
+    <div class="gallery-text">For the other event in MAPEH, it was BOTB, I was so proud of my batchmates for performing, especially Padayon because they honestly rocked it!!! It was so fun! BOTB is really important for our students to show their skills musically! It was really like a free concert!
+</div>
+  </div>
+</section>
+
+<section id="section6">
+  <h1>Math Month</h1>
+  <div class="gallery-card">
+    <h2>Ang buhay ay isang trapezoid, hindi tatsulok!!!</h2>
+    <img src="MATH1 copy.jpeg" alt="Crystal Caves">
+    <div class="For Math Month, I participated in the TikTok category. My friends and I made a short film about Math and it was really fun. I love making films and it was even better because I was with my friends. I enjoyed editing, acting, and being one of the main characters. But unfortunately, it wasn’t the one that won during the awarding but it really doesn’t matter, because I love our work, teachers love our work, and our classmates love our work. Our TikTok might not be as entertaining as the short one that won but it holds a significant meaning beyond the medals won.
+</div>
+  </div>
+</section>
+
+</body>
+</html>

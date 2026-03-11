@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<title> MY E-PORTFOLIO </title>
+
+<style>
+
+body{
+background-image:url('home page.JPG');
+background-repeat:no-repeat;
+background-size:cover;
+background-attachment:fixed;
+font-family:Arial;
+overflow-x:hidden;
+}
+
+/* TWINKLING STARS BACKGROUND */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.4;
+pointer-events:none;
+animation:twinkle 8s linear infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.3;}
+50%{opacity:0.6;}
+100%{opacity:0.3;}
+}
+
+/* TITLE */
+
+h1{
+margin:20px auto;
+width:80%;
+background-color:lightblue;
+padding:15px;
+border-radius:12px;
+text-align:center;
+font-size:70px;
+font-weight:bold;
+color:darkblue;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* IMAGES */
+
+.row-layout{
+display:flex;
+justify-content:center;
+gap:40px;
+margin:40px auto;
+max-width:900px;
+}
+
+.side-image{
+width:150px;
+height:auto;
+}
+
+/* STAR MENU */
+
+.stars{
+display:flex;
+justify-content:center;
+gap:60px;
+margin-top:40px;
+}
+
+/* STAR ITEMS */
+
+.star-item{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-decoration:none;
+color:yellow;
+font-size:22px;
+font-weight:bold;
+animation:floatStar 4s ease-in-out infinite;
+}
+
+/* FLOATING EFFECT */
+
+@keyframes floatStar{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* STAR IMAGE */
+
+.star-item img{
+width:200px;
+height:200px;
+transition:transform 0.3s, filter 0.3s;
+}
+
+/* HOVER EFFECT */
+
+.star-item img:hover{
+transform:scale(1.3) rotate(10deg);
+filter:drop-shadow(0 0 15px gold);
+}
+
+/* TEXT */
+
+.star-item span{
+margin-top:5px;
+text-shadow:0 0 10px yellow;
+}
+
+/* CENTER TEXT */
+
+.center-text{
+margin:40px auto;
+width:80%;
+background-color:lightblue;
+padding:15px;
+border-radius:12px;
+text-align:center;
+font-size:40px;
+font-weight:bold;
+color:darkblue;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>!! Welcome to My Homepage (>_<) !!</h1>
+
+<div class="stars" id="starContainer"></div>
+
+<div class="row-layout">
+<img src="homephoto.png" class="side-image">
+</div>
+
+<div class="row-layout">
+<img src="home.jpg" class="side-image">
+</div>
+
+<div class="center-text">
+Welcome to my webpage! Click the stars to explore the galaxy ~~~ <br>
+Jayzel Zyrine A. Macawili 9 - Fairness
+</div>
+
+<script>
+
+const starData = [
+{ url:"aboumet.html", label:"☀ The Sun: About Me" },
+{ url:"ict.html", label:"✨ Twinkle: ICT" },
+{ url:"ap.html", label:"🌙 Moon: AP" }
+];
+
+const container = document.getElementById("starContainer");
+
+for(let i=0;i<starData.length;i++){
+
+const link=document.createElement("a");
+link.href=starData[i].url;
+link.className="star-item";
+
+const star=document.createElement("img");
+star.src="star.png";
+star.alt="Star";
+
+const label=document.createElement("span");
+label.textContent=starData[i].label;
+
+link.appendChild(star);
+link.appendChild(label);
+
+container.appendChild(link);
+
+}
+
+</script>
+
+</body>
+</html>

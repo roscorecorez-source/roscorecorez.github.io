@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Lesson 2</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:monospace;
+text-align:center;
+padding-top:100px;
+}
+
+#typing{
+font-size:26px;
+width:70%;
+margin:auto;
+line-height:1.8;
+border-right:3px solid white;
+padding-right:10px;
+white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>AGRIKULTURA
+</h1>
+
+<div id="typing"></div>
+
+<script>
+
+const text = `-Isang agham at sining na may kinalaman sa pagpaparami ng mga hayop at mga tanim o halaman.
+-Ito ay may kaugnayan sa lahat ng gawain na sangkot ang mga hayop at halaman
+
+MGA GAWAIN SA SEKTOR NG AGRIKULTURA:
+Pagsasaka
+
+Pangingisda
+
+Panghahayupan
+
+Paggugubat/Pagtrotroso
+
+GAMPANIN NG PAGSASAKA:
+-Pangunahing pananim: palay, mais, niyog, tubo, saging, pinya, kape, mangga, tabako, at abaka na karaniwang kinokonsumo sa loob at labas ng bansa.
+-Tinatayang umabot ng ₱797.731 bilyon ang kabuuang kita mula sa pagsasaka.
+
+GAMPANIN NG PANGHAHAYUPAN:
+-May kinalaman sa mga hayop na itinaas para sa karne, hibla, gatas, itlog, atbp.
+Kasama rito ang pang-araw-araw na pangangalaga, pumipili ng pag-aanak at pagpapalaki ng mga hayop.
+
+GAMPANIN NG PANGINGISDA:
+-Nauuri sa tatlo: komersiyal(malalaking isda), munisipal(pampang), at aquaculture(scientific fishing)
+-Bahagi din nito ay ang panghuhuli ng hipon, sugpo, at pag aalaga ng mga damong dagat na ginagamit sa paggawa ng gulaman.
+
+GAMPANIN NG PAGGUGUBAT:
+-Patuloy na nililinang ang ating mga kagubatan bagamat tayo ay nahaharap sa suliranin ng pagkaubos ng mga yaman nito
+-Pinagkukunan ng: plywood, tabla, troso, at veneer
+-Pinagkakakitaan din ang rattan, nipa, anahaw, kawayan, pulot-pukyutan, at dagta ng almaciga.
+
+`;
+
+let i = 0;
+
+function typeText(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeText,40);
+
+}
+
+}
+
+typeText();
+
+</script>
+
+</body>
+</html>

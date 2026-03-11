@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute About Me</title>
+
+<style>
+
+
+{margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+scroll-behavior:smooth;
+}
+
+/* BACKGROUND IMAGE */
+
+body{
+background-image: url('about me.JPG');  background-repeat: no-repeat; background-size: cover; background-attachment: fixed;}
+
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+display:flex;
+justify-content:center;
+gap:50px;
+padding:20px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(6px);
+border-bottom:2px solid #ffd6e7;
+}
+
+.navbar a{
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+color:#444;
+transition:.3s;
+}
+
+.navbar a:hover{
+color:#ff6fa5;
+transform:scale(1.15);
+}
+
+/* BANNER WITH IMAGE */
+
+.banner{
+height:380px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+
+background-image:url("banner1.PNG");
+background-size:cover;
+background-position:center;
+
+position:relative;
+}
+
+/* dark overlay so text is readable */
+
+.banner::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+}
+
+.banner h1{
+font-size:52px;
+z-index:1;
+animation:float 3s ease-in-out infinite;
+}
+
+.banner p{
+font-size:20px;
+z-index:1;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+/* SECTION CARDS */
+
+.section{
+width:80%;
+margin:70px auto;
+display:flex;
+align-items:center;
+padding:35px;
+
+background:rgba(255,255,255,0.8);
+backdrop-filter:blur(10px);
+
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* IMAGE */
+
+.section img{
+width:260px;
+border-radius:20px;
+margin-right:30px;
+transition:.4s;
+}
+
+/* IMAGE HOVER */
+
+.section img:hover{
+transform:scale(1.07) rotate(-2deg);
+}
+
+/* TEXT */
+
+.text h2{
+color:#ff6fa5;
+margin-bottom:10px;
+}
+
+.text p{
+font-size:17px;
+color:#333;
+line-height:1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.section{
+flex-direction:column;
+text-align:center;
+}
+
+.section img{
+margin:0 0 20px 0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<a href="#about">About Me</a>
+<a href="#hobbies">Hobbies</a>
+<a href="#goals">Goals</a>
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+<h1>Welcome to My Page ✨</h1>
+<p>A little corner about me</p>
+</div>
+
+<!-- ABOUT -->
+
+<div class="section" id="about">
+
+<img src="jayzel1.JPG">
+<img src="jayzel2.JPG">
+<img src="jayzel3.JPG">
+
+<div class="text">
+<h2>About Me</h2>
+Hi!! My name is Jayzel and I am currently 15 years old and turning 16 on October 23<3 In contrast of my website, my favorite colors are pink, orange, and yellow because it reminds me of the sweetness of summertime 😊 and yes summer is my favorite season, mostly its because its the only one we usually experience in the PH... Anyway!!! For films, my favorites are Lady Bird, classics like Four Sisters and a Wedding, Fear Street, Modern Family, and Twinkling Watermelon despite the last 2 not being movies but series hehe!  aspire to work as a lawyer or psychologist for children and families. Aside from my favorites, I also like doodling, drawing, reading, writing, and other stuff 🙂 I love learning about people and talking with them, because even though we are under the same moon and sun, our thoughts are completely different, and I think that’s beautiful. </p>
+<audio controls>
+      <!-- Example: linking to a free sample MP3 online -->
+      <source src="https://open.spotify.com/track/4v8P0GLVWoFojZJgecPGcm?si=eea29c0797a647cc.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </section>
+
+
+</div>
+
+</div>
+
+
+
+<div class="section" id="hobbies">
+
+<img src="friend1.JPG">
+
+<img src="friend2.JPG">
+
+
+<img src="friend6.JPG">
+
+
+<img src="friend5.JPG">
+
+
+<img src="totga.JPG">
+
+
+
+<div class="text">
+<h2>My Hobbies</h2>
+<p>
+In honor of my friends, these are some of the most iconic moments with theeem!
+LASTRELLA - This is probably the most iconic friend hang-out ever, even if it was nearly 3 years ago, all of the memories my friends and I have made will probably last a lifetime. Every smile and laugh we shared will be a story worth telling. Skinny 12 have grown up and that would mean we would be far from each other, but I will cherish them forever. 🙂
+
+<br>
+REGULAR SCHOOL DAYS - Even in simplest days, if you’re with the people that love you, everyday will be exciting 🙂 This doesn’t just apply to my Highschool days, I still remember my elem days with my friends! My friends give me the motivation to keep on trying and loving what I do. I might not say it verbally but their presence alone makes my day even better and gives me hope that the world is indeed very colorful.
+<br>
+GALA / HANGOUT - Masaya lang to if may pera joke :> HAHA Actually, I just genuinely love hanging out with my friends, may it be at home,  mall, park, or even on long walks, as long as I am with them, my day becomes better 🙂
+<br>
+
+Over the years, my circle has grown, I lost some, gained some, but one thing is for sure, I am forever grateful for each and every one of them! I love you guys!!!
+
+</p>
+</div>
+
+</div>
+
+<!-- GOALS -->
+
+<div class="section" id="goals">
+
+<img src="fam1.JPG">
+
+<img src="fam2.JPG">
+
+<img src="fam3.JPG">
+
+<div class="text">
+<h2>My Goals</h2>
+ This is the backbone, this is the reason why I can keep on going— without them, everything would be 10000x harder. I am grateful for eveything they have given me and I hope someday, I can give! </p>
+</div>
+
+</div>
+
+<script>
+
+/* FADE-IN SCROLL EFFECT */
+
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+
+sections.forEach(section => {
+
+const sectionTop = section.getBoundingClientRect().top;
+const trigger = window.innerHeight - 100;
+
+if(sectionTop < trigger){
+section.classList.add('show');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
